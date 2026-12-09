@@ -3,7 +3,7 @@ pipeline {
 
     environment {
         IMAGE_NAME = 'math-derivative-solver'
-        DOCKERHUB_REPO = "<sagarjoshi7777777>/${IMAGE_NAME}"
+        DOCKERHUB_REPO = 'sagarjoshi7777777/math-derivative-solver'
         DOCKER_CREDENTIALS_ID = 'dockerhub-creds'
     }
 
@@ -14,24 +14,30 @@ pipeline {
             }
         }
 
-     stage('Test') {
+        stage('Test') {
             steps {
                 sh '''
-                VENV_DIR="/tmp/ci-venv-${BUILD_NUMBER}"
-                python3 -m venv "$VENV_DIR"
-                . "$VENV_DIR/bin/activate"
-                pip install --no-cache-dir --upgrade pip
-                pip install --no-cache-dir -r requirements.txt
-                pytest test_model.py test_api.py
-                deactivate
-                rm -rf "$VENV_DIR"
-            '''
-    }
-}
+                    VENV_DIR="/tmp/ci-venv-${BUILD_NUMBER}"
+                    python3 -m venv "$VENV_DIR"
+                    . "$VENV_DIR/bin/activate"
+                    pip install --no-cache-dir --upgrade pip
+                    pip install --no-cache-dir -r requirements.txt
+                    pytest test_model.py test_api.py
+                    deactivate
+                    rm -rf "$VENV_DIR"
+                '''
+            }
+        }
 
         stage('Docker Build') {
             steps {
-                sh "docker build -t ${IMAGE_NAME}:${BUILD_NUMBER} -t ${DOCKERHUB_REPO}:${BUILD_NUMBER} -t ${DOCKERHUB_REPO}:latest ."
+                sh '''
+                    export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
+                    docker build \
+                        -t "${IMAGE_NAME}:${BUILD_NUMBER}" \
+                        -t "${DOCKERHUB_REPO}:${BUILD_NUMBER}" \
+                        -t "${DOCKERHUB_REPO}:latest" .
+                '''
             }
         }
 
@@ -46,9 +52,10 @@ pipeline {
                     passwordVariable: 'DH_PASS'
                 )]) {
                     sh '''
+                        export PATH="/usr/local/bin:/opt/homebrew/bin:$PATH"
                         echo "$DH_PASS" | docker login -u "$DH_USER" --password-stdin
-                        docker push ${DOCKERHUB_REPO}:${BUILD_NUMBER}
-                        docker push ${DOCKERHUB_REPO}:latest
+                        docker push "${DOCKERHUB_REPO}:${BUILD_NUMBER}"
+                        docker push "${DOCKERHUB_REPO}:latest"
                     '''
                 }
             }
