@@ -14,16 +14,20 @@ pipeline {
             }
         }
 
-        stage('Test') {
+     stage('Test') {
             steps {
                 sh '''
-                    python3 -m venv .ci-venv
-                    . .ci-venv/bin/activate
-                    pip install --no-cache-dir -r requirements.txt
-                    pytest test_model.py test_api.py
-                '''
-            }
-        }
+                VENV_DIR="/tmp/ci-venv-${BUILD_NUMBER}"
+                python3 -m venv "$VENV_DIR"
+                . "$VENV_DIR/bin/activate"
+                pip install --no-cache-dir --upgrade pip
+                pip install --no-cache-dir -r requirements.txt
+                pytest test_model.py test_api.py
+                deactivate
+                rm -rf "$VENV_DIR"
+            '''
+    }
+}
 
         stage('Docker Build') {
             steps {
