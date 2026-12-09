@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# VS Code
+.vscode/
+
+# Generated folders
+uploads/
+symbols/
+
+# Generated images
+symbol_strip.png
+final_sequence_strip.png
+
+# Generated history
+history.json
+
+# Logs
+*.log
+error.txt
+
+# Environment files
+.env
+
+
+
+
+
+
+
+
+
+
+
+
+# Virtual environment & Python cache
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Temporary runtime uploads & environment secrets
+uploads/*
+!uploads/.gitkeep
+.env
+.env.local
+
+# OS / IDE clutter
+.DS_Store

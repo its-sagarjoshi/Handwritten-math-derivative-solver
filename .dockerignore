@@ -1,0 +1,14 @@
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.git/
+.gitignore
+uploads/*
+!uploads/.gitkeep
+*.ipynb
+model_extracted.py
+model_layers.txt
+extract_nb.py
+training_plot_smooth.png
+.DS_Store
