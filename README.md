@@ -63,41 +63,7 @@ GitHub  ->  Jenkins (CI)  ->  Docker Image  ->  Docker Hub  ->  Render (Live)
 4. Predicted characters are joined into an expression.
 5. The derivative is computed and shown on the page.
 
-## Run Locally
 
-### Option 1: Docker
-
-```bash
-docker run --rm -p 8000:8000 sagarjoshi7777777/math-derivative-solver:v1
-```
-
-Open http://localhost:8000
-
-### Option 2: Python
-
-```bash
-git clone https://github.com/[your-username]/[your-repo].git
-cd [your-repo]
-python -m venv venv
-source venv/bin/activate
-pip install -r requirements.txt
-python app.py
-```
-
-Open http://localhost:8000
-
-## Build and Deploy
-
-```bash
-# Build for Render (amd64) and push to Docker Hub
-docker buildx build --platform linux/amd64 \
-  -t sagarjoshi7777777/math-derivative-solver:v1 --push .
-```
-
-On Render: **New > Web Service > Existing Image**, then use
-`docker.io/sagarjoshi7777777/math-derivative-solver:v1` with the Free instance type.
-
-The container reads the `PORT` environment variable provided by Render and falls back to `8000` locally.
 
 ## Project Structure
 
