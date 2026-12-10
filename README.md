@@ -22,7 +22,6 @@ A web app that reads a handwritten math expression from an image, recognizes eac
 
 > Hosted on Render's free tier. If the app has been idle, the first load may take 30-60 seconds while it wakes up.
 
-![Demo Screenshot](screenshots/demo.png)
 
 ## Features
 
